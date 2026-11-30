@@ -487,6 +487,7 @@ body.platform-win32 {
     display: flex;
     flex-direction: column;
     align-items: center;
+    align-self: stretch;
     width: 25px;
     margin-right: 5px;
 
@@ -515,8 +516,16 @@ body.platform-win32 {
     order: 100;
     min-width: 0;
   }
-  .thread-list-trash-button {
-    order: 101;
+  // The gutter control sits below the unread dot and star, aligned with the
+  // subject/snippet lines. It reveals on row hover (or keyboard focus) so the
+  // icon column stays quiet when the list is idle.
+  .thread-list-gutter-trash {
+    margin-top: auto;
+    opacity: 0;
+  }
+  .list-item:hover .thread-list-gutter-trash,
+  .thread-list-gutter-trash:focus-visible {
+    opacity: 1;
   }
   .participants {
     font-size: @font-size-base;

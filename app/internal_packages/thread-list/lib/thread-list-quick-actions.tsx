@@ -53,9 +53,10 @@ export const ThreadArchiveQuickAction: React.FC<{ thread: Thread }> = React.memo
 ThreadArchiveQuickAction.displayName = 'ThreadArchiveQuickAction';
 
 /**
- * Compact, always-visible trash control shown next to the thread's date. The
- * full-size quick actions only appear while the row is hovered, which makes
- * deleting a message a two-step discovery; this keeps the action one click away.
+ * Compact trash control for the thread list. Wide rows show it next to the
+ * date; narrow rows show it in the left icon gutter. The full-size quick
+ * actions only appear while the row is hovered, which makes deleting a
+ * message a two-step discovery; this keeps the action one click away.
  */
 export const ThreadTrashIconButton: React.FC<{ thread: Thread; className?: string }> = React.memo(
   ({ thread, className }) => {

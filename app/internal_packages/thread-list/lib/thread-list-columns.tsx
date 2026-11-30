@@ -218,6 +218,11 @@ const cNarrow = new ListTabular.Column({
             className="thread-injected-icons"
           />
           <MailImportantIcon thread={thread} showIfAvailableForAnyAccount={true} />
+          <ThreadTrashIconButton
+            key="thread-trash-icon-button"
+            thread={thread}
+            className="thread-list-gutter-trash"
+          />
         </div>
         <div className="thread-info-column">
           <div className="participants-wrapper">
@@ -232,7 +237,6 @@ const cNarrow = new ListTabular.Column({
               exposedProps={{ thread: thread }}
               matching={{ role: 'ThreadListTimestamp' }}
             />
-            <ThreadTrashIconButton key="thread-trash-icon-button" thread={thread} />
           </div>
           <div className="subject" dir="auto">
             {subject(thread.subject)}
